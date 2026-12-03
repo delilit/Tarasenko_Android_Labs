@@ -6,10 +6,12 @@ import com.alexey.main.data.local.AppDatabase
 import com.alexey.main.data.local.FavoritesRepositoryImpl
 import com.alexey.main.data.local.FiltersRepositoryImpl
 import com.alexey.main.data.local.ProfileRepositoryImpl
+import com.alexey.main.data.reminder.AlarmReminderScheduler
 import com.alexey.main.data.remote.TrudVsemApi
 import com.alexey.main.domain.repository.FavoritesRepository
 import com.alexey.main.domain.repository.FiltersRepository
 import com.alexey.main.domain.repository.ProfileRepository
+import com.alexey.main.domain.repository.ReminderScheduler
 import com.alexey.main.domain.repository.VacancyRepository
 import com.alexey.main.domain.usecase.GetVacanciesUseCase
 import com.alexey.main.domain.usecase.GetVacancyUseCase
@@ -47,6 +49,7 @@ val appModule = module {
     single<FiltersRepository> { FiltersRepositoryImpl(androidContext()) }
     single<FavoritesRepository> { FavoritesRepositoryImpl(get<AppDatabase>().favoriteDao()) }
     single<ProfileRepository> { ProfileRepositoryImpl(androidContext()) }
+    single<ReminderScheduler> { AlarmReminderScheduler(androidContext()) }
     single { FilterBadgeCache() }
 
     factory { GetVacanciesUseCase(get()) }
@@ -57,5 +60,5 @@ val appModule = module {
     viewModel { FiltersViewModel(get(), get()) }
     viewModel { FavoritesViewModel(get()) }
     viewModel { ProfileViewModel(get()) }
-    viewModel { EditProfileViewModel(get()) }
+    viewModel { EditProfileViewModel(get(), get()) }
 }

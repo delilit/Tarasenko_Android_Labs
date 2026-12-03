@@ -17,6 +17,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.alexey.main.presentation.details.VacancyDetailsScreen
+import com.alexey.main.presentation.favorites.FavoritesScreen
+import com.alexey.main.presentation.filters.FiltersScreen
 import com.alexey.main.presentation.vacancies.VacanciesScreen
 
 @Composable
@@ -61,13 +63,19 @@ fun AppNavigation() {
             modifier = Modifier.padding(padding),
         ) {
             composable("vacancies") {
-                VacanciesScreen(onVacancyClick = { id -> navController.navigate("details/$id") })
+                VacanciesScreen(
+                    onVacancyClick = { id -> navController.navigate("details/$id") },
+                    onFiltersClick = { navController.navigate("filters") },
+                )
             }
             composable("details/{id}") {
                 VacancyDetailsScreen()
             }
+            composable("filters") {
+                FiltersScreen(onDone = { navController.popBackStack() })
+            }
             composable("favorites") {
-                Text("Избранное")
+                FavoritesScreen()
             }
             composable("profile") {
                 Text("Профиль")

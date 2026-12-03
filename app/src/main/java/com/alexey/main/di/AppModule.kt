@@ -1,13 +1,23 @@
 package com.alexey.main.di
 
+import androidx.room.Room
 import com.alexey.main.data.VacancyRepositoryImpl
+import com.alexey.main.data.local.AppDatabase
+import com.alexey.main.data.local.FavoritesRepositoryImpl
+import com.alexey.main.data.local.FiltersRepositoryImpl
 import com.alexey.main.data.remote.TrudVsemApi
+import com.alexey.main.domain.repository.FavoritesRepository
+import com.alexey.main.domain.repository.FiltersRepository
 import com.alexey.main.domain.repository.VacancyRepository
 import com.alexey.main.domain.usecase.GetVacanciesUseCase
 import com.alexey.main.domain.usecase.GetVacancyUseCase
 import com.alexey.main.presentation.details.VacancyDetailsViewModel
+import com.alexey.main.presentation.favorites.FavoritesViewModel
+import com.alexey.main.presentation.filters.FilterBadgeCache
+import com.alexey.main.presentation.filters.FiltersViewModel
 import com.alexey.main.presentation.vacancies.VacanciesViewModel
 import okhttp3.OkHttpClient
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import retrofit2.Retrofit
@@ -26,11 +36,19 @@ val appModule = module {
             .build()
             .create(TrudVsemApi::class.java)
     }
+    single {
+        Room.databaseBuilder(androidContext(), AppDatabase::class.java, "app.db").build()
+    }
     single<VacancyRepository> { VacancyRepositoryImpl(get()) }
+    single<FiltersRepository> { FiltersRepositoryImpl(androidContext()) }
+    single<FavoritesRepository> { FavoritesRepositoryImpl(get<AppDatabase>().favoriteDao()) }
+    single { FilterBadgeCache() }
 
     factory { GetVacanciesUseCase(get()) }
     factory { GetVacancyUseCase(get()) }
 
-    viewModel { VacanciesViewModel(get()) }
-    viewModel { VacancyDetailsViewModel(get(), get()) }
+    viewModel { VacanciesViewModel(get(), get(), get()) }
+    viewModel { VacancyDetailsViewModel(get(), get(), get()) }
+    viewModel { FiltersViewModel(get(), get()) }
+    viewModel { FavoritesViewModel(get()) }
 }

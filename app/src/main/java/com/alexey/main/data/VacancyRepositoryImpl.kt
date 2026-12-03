@@ -11,8 +11,8 @@ class VacancyRepositoryImpl(private val api: TrudVsemApi) : VacancyRepository {
 
     private var loaded: List<Vacancy> = emptyList()
 
-    override suspend fun getVacancies(): List<Vacancy> = withContext(Dispatchers.IO) {
-        val response = api.getVacancies(limit = 30)
+    override suspend fun getVacancies(text: String): List<Vacancy> = withContext(Dispatchers.IO) {
+        val response = api.getVacancies(limit = 30, text = text.ifEmpty { null })
         loaded = response.results?.vacancies.orEmpty().map { toVacancy(it.vacancy) }
         loaded
     }

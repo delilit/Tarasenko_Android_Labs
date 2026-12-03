@@ -19,6 +19,8 @@ import androidx.navigation.compose.rememberNavController
 import com.alexey.main.presentation.details.VacancyDetailsScreen
 import com.alexey.main.presentation.favorites.FavoritesScreen
 import com.alexey.main.presentation.filters.FiltersScreen
+import com.alexey.main.presentation.profile.EditProfileScreen
+import com.alexey.main.presentation.profile.ProfileScreen
 import com.alexey.main.presentation.vacancies.VacanciesScreen
 
 @Composable
@@ -78,7 +80,10 @@ fun AppNavigation() {
                 FavoritesScreen()
             }
             composable("profile") {
-                Text("Профиль")
+                ProfileScreen(onEditClick = { navController.navigate("profile_edit") })
+            }
+            composable("profile_edit") {
+                EditProfileScreen(onDone = { navController.popBackStack() })
             }
         }
     }

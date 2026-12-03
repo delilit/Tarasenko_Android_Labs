@@ -5,9 +5,11 @@ import com.alexey.main.data.VacancyRepositoryImpl
 import com.alexey.main.data.local.AppDatabase
 import com.alexey.main.data.local.FavoritesRepositoryImpl
 import com.alexey.main.data.local.FiltersRepositoryImpl
+import com.alexey.main.data.local.ProfileRepositoryImpl
 import com.alexey.main.data.remote.TrudVsemApi
 import com.alexey.main.domain.repository.FavoritesRepository
 import com.alexey.main.domain.repository.FiltersRepository
+import com.alexey.main.domain.repository.ProfileRepository
 import com.alexey.main.domain.repository.VacancyRepository
 import com.alexey.main.domain.usecase.GetVacanciesUseCase
 import com.alexey.main.domain.usecase.GetVacancyUseCase
@@ -15,6 +17,8 @@ import com.alexey.main.presentation.details.VacancyDetailsViewModel
 import com.alexey.main.presentation.favorites.FavoritesViewModel
 import com.alexey.main.presentation.filters.FilterBadgeCache
 import com.alexey.main.presentation.filters.FiltersViewModel
+import com.alexey.main.presentation.profile.EditProfileViewModel
+import com.alexey.main.presentation.profile.ProfileViewModel
 import com.alexey.main.presentation.vacancies.VacanciesViewModel
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
@@ -42,6 +46,7 @@ val appModule = module {
     single<VacancyRepository> { VacancyRepositoryImpl(get()) }
     single<FiltersRepository> { FiltersRepositoryImpl(androidContext()) }
     single<FavoritesRepository> { FavoritesRepositoryImpl(get<AppDatabase>().favoriteDao()) }
+    single<ProfileRepository> { ProfileRepositoryImpl(androidContext()) }
     single { FilterBadgeCache() }
 
     factory { GetVacanciesUseCase(get()) }
@@ -51,4 +56,6 @@ val appModule = module {
     viewModel { VacancyDetailsViewModel(get(), get(), get()) }
     viewModel { FiltersViewModel(get(), get()) }
     viewModel { FavoritesViewModel(get()) }
+    viewModel { ProfileViewModel(get()) }
+    viewModel { EditProfileViewModel(get()) }
 }

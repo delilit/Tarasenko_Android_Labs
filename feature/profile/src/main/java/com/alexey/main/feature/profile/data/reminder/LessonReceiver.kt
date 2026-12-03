@@ -1,4 +1,4 @@
-package com.alexey.main.data.reminder
+package com.alexey.main.feature.profile.data.reminder
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

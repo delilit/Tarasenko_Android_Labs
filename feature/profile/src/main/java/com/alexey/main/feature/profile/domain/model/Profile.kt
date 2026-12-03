@@ -1,4 +1,4 @@
-package com.alexey.main.domain.model
+package com.alexey.main.feature.profile.domain.model
 
 data class Profile(
     val name: String = "",

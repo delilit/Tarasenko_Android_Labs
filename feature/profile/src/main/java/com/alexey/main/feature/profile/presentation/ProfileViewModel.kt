@@ -1,8 +1,8 @@
-package com.alexey.main.presentation.profile
+package com.alexey.main.feature.profile.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.alexey.main.domain.repository.ProfileRepository
+import com.alexey.main.feature.profile.domain.repository.ProfileRepository
 import kotlinx.coroutines.launch
 import java.io.File
 

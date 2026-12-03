@@ -1,6 +1,6 @@
-package com.alexey.main.domain.repository
+package com.alexey.main.feature.profile.domain.repository
 
-import com.alexey.main.domain.model.Profile
+import com.alexey.main.feature.profile.domain.model.Profile
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
 

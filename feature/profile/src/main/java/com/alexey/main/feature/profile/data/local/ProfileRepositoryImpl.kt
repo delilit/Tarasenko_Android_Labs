@@ -1,8 +1,8 @@
-package com.alexey.main.data.local
+package com.alexey.main.feature.profile.data.local
 
 import android.content.Context
-import com.alexey.main.domain.model.Profile
-import com.alexey.main.domain.repository.ProfileRepository
+import com.alexey.main.feature.profile.domain.model.Profile
+import com.alexey.main.feature.profile.domain.repository.ProfileRepository
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

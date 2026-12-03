@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Main"
 include(":app")
- 
+include(":feature:profile")

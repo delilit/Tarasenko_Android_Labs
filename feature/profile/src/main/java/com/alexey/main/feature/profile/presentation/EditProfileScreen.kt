@@ -1,4 +1,4 @@
-package com.alexey.main.presentation.profile
+package com.alexey.main.feature.profile.presentation
 
 import android.Manifest
 import android.content.Intent

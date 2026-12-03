@@ -1,10 +1,10 @@
-package com.alexey.main.data.reminder
+package com.alexey.main.feature.profile.data.reminder
 
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import com.alexey.main.domain.repository.ReminderScheduler
+import com.alexey.main.feature.profile.domain.repository.ReminderScheduler
 import java.util.Calendar
 
 class AlarmReminderScheduler(private val context: Context) : ReminderScheduler {

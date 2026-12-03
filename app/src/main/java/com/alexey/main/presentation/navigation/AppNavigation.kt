@@ -19,8 +19,8 @@ import androidx.navigation.compose.rememberNavController
 import com.alexey.main.presentation.details.VacancyDetailsScreen
 import com.alexey.main.presentation.favorites.FavoritesScreen
 import com.alexey.main.presentation.filters.FiltersScreen
-import com.alexey.main.presentation.profile.EditProfileScreen
-import com.alexey.main.presentation.profile.ProfileScreen
+import com.alexey.main.feature.profile.presentation.EditProfileScreen
+import com.alexey.main.feature.profile.presentation.ProfileScreen
 import com.alexey.main.presentation.vacancies.VacanciesScreen
 
 @Composable

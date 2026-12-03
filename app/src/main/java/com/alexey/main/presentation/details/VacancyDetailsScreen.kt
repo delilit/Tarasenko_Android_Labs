@@ -8,11 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun VacancyDetailsScreen(viewModel: VacancyDetailsViewModel = viewModel()) {
-    val vacancy = viewModel.vacancy
+fun VacancyDetailsScreen(viewModel: VacancyDetailsViewModel = koinViewModel()) {
+    val vacancy = viewModel.vacancy ?: return
 
     ConstraintLayout(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
         val (title, company, salary, date, region) = createRefs()
